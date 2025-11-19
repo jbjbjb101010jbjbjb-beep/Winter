@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Holidays • Dallas Rugs</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;500;700&family=Playfair+Display:wght@700;900&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #312e81 100%);
+      color: #fafafa;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      position: relative;
+    }
+
+    /* Subtle golden glow overlay */
+    body::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.15) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .container {
+      text-align: center;
+      z-index: 10;
+      padding: 20px;
+    }
+
+    .happy {
+      font-family: 'Playfair Display', serif;
+      font-size: 8.5rem;
+      font-weight: 900;
+      letter-spacing: 8px;
+      background: linear-gradient(45deg, #d4af37, #ffd700, #fff, #d4af37);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 80px rgba(255, 215, 0, 0.6);
+      animation: shimmer 8s infinite, floatUp 2s ease-out forwards;
+    }
+
+    .wishes {
+      font-size: 2.8rem;
+      font-weight: 300;
+      letter-spacing: 6px;
+      color: #e2e8f0;
+      margin: 30px 0;
+      animation: floatUp 2s ease-out 0.6s forwards;
+      opacity: 0;
+    }
+
+    .from {
+      font-size: 3rem;
+      font-weight: 500;
+      color: #fca5a5;
+      letter-spacing: 4px;
+      animation: floatUp 2s ease-out 1s forwards;
+      opacity: 0;
+      text-shadow: 0 0 30px rgba(252, 165, 165, 0.5);
+    }
+
+    .signature {
+      margin-top: 80px;
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      font-weight: 700;
+      background: linear-gradient(45deg, #991b1b, #dc2626, #fbbf24, #d4af37);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: floatUp 2s ease-out 1.4s forwards, glowPulse 4s infinite;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      from { opacity: 0; transform: translateY(60px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { text-shadow: 0 0 30px rgba(212,175,55,0.6); }
+      50% { text-shadow: 0 0 60px rgba(212,175,55,0.9); }
+    }
+
+    /* Beautiful snowfall */
+    .snowflake {
+      position: absolute;
+      color: #fff;
+      font-size: 1.5em;
+      pointer-events: none;
+      opacity: 0.9;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-100vh) rotate(0deg); }
+      100% { transform: translateY(100vh) rotate(360deg); }
+    }
+
+    /* Golden Christmas ornaments floating */
+    .ornament {
+      position: absolute;
+      font-size: 2em;
+      pointer-events: none;
+      opacity: 0.7;
+      animation: sway 15s ease-in-out infinite;
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: translateX(-30px) rotate(-10deg); }
+      50% { transform: translateX(30px) rotate(10deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="happy">Happy Holidays</div>
+    <div class="wishes">To you and your loved ones</div>
+    <div class="from">from the Dallas Rugs family</div>
+    <div class="signature">Dallas Rugs</div>
+  </div>
+
+  <script>
+    // Heavy beautiful snowfall
+    setInterval(() => {
+      const snow = document.createElement("div");
+      snow.classList.add("snowflake");
+      snow.textContent = ["❅","❆","✻","✼","❄","✿"][Math.floor(Math.random()*6)];
+      snow.style.left = Math.random() * 100 + "vw";
+      snow.style.fontSize = Math.random() * 25 + 15 + "px";
+      snow.style.animationDuration = Math.random() * 12 + 8 + "s";
+      snow.style.opacity = Math.random() * 0.6 + 0.4;
+      document.body.appendChild(snow);
+      setTimeout(() => snow.remove(), 20000);
+    }, 150);
+
+    // Floating golden ornaments
+    const ornaments = ["🔔","✨","🎄","🕯️","🎀"];
+    setInterval(() => {
+      const o = document.createElement("div");
+      o.classList.add("ornament");
+      o.textContent = ornaments[Math.floor(Math.random()*ornaments.length)];
+      o.style.left = Math.random() * 90 + 5 + "vw";
+      o.style.top = Math.random() * 60 + 10 + "vh";
+      o.style.color = Math.random() > 0.5 ? "#d4af37" : "#dc2626";
+      o.style.animationDelay = Math.random() * 5 + "s";
+      document.body.appendChild(o);
+      setTimeout(() => o.remove(), 30000);
+    }, 4000);
+  </script>
+</body>
+</html>
